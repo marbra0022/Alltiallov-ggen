@@ -48,6 +48,16 @@ h2{font-size:20px;font-weight:500;margin:0 0 4px}
 .model-view canvas{display:block;width:100%;height:100%}
 .model-view:active{cursor:grabbing}
 .model-fallback{margin:0;padding:24px;color:#4f4a45}
+.model-frame{position:relative}
+.expand-btn{position:absolute;top:26px;right:26px;width:44px;height:44px;display:grid;place-items:center;border-radius:999px;border:1.5px solid #141413;background:rgba(255,255,255,.92);color:#141413;cursor:pointer;z-index:2}
+.expand-btn:hover{background:#fff}.expand-btn:focus-visible{outline:3px solid #8A7B6E;outline-offset:2px}
+.expand-btn .i-col{display:none}
+.model-frame.is-full{position:fixed;inset:0;z-index:1000;margin:0;border-radius:0;border:0;padding:12px 12px calc(12px + env(safe-area-inset-bottom));display:flex;flex-direction:column;background:#fff}
+.model-frame.is-full .model-view{flex:1 1 auto;height:auto!important;min-height:0}
+.model-frame.is-full .expand-btn{top:calc(22px + env(safe-area-inset-top));right:22px}
+.model-frame.is-full .expand-btn .i-exp{display:none}.model-frame.is-full .expand-btn .i-col{display:block}
+.model-frame.is-full .btn-row{flex-direction:row}.model-frame.is-full .btn-row .btn{flex:1 1 0;width:auto}
+body.no-scroll{overflow:hidden}
 footer{text-align:center;color:#6b655f;font-size:16px;padding:0 0 32px}
 @media (max-width:480px){header,main{padding-left:22px;padding-right:22px}.frame{padding:12px}.frame.plan{padding:0;margin:0 18px 20px}}
 </style>
@@ -62,7 +72,7 @@ footer{text-align:center;color:#6b655f;font-size:16px;padding:0 0 32px}
 <div class="chips"><button type="button" class="chip" id="m-measure" aria-pressed="false" aria-label="Show dimensions">Dimensions</button></div></header>
 <main>
 <section class="model-section">
-<figure class="frame model-frame" aria-label="3D model of ALLTIALLOVÄGG"><div id="model3d" class="model-view"><p class="model-fallback">Loading 3D model…</p></div>
+<figure class="frame model-frame" aria-label="3D model of ALLTIALLOVÄGG"><div id="model3d" class="model-view"><p class="model-fallback">Loading 3D model…</p></div><button type="button" class="expand-btn" id="m-expand" aria-label="Show 3D model full screen" aria-pressed="false"><svg class="i-exp" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><svg class="i-col" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg></button>
 
 <div class="btn-row"><button type="button" class="btn" id="m-doors" aria-pressed="false">Close doors</button>
 <button type="button" class="btn" id="m-items" aria-pressed="true">Hide items</button>
@@ -292,6 +302,13 @@ function sizeHost(){const vh=(window.visualViewport?visualViewport.height:innerH
   host.style.height=Math.round(Math.min(680,Math.max(260,vh-top-below-12)))+'px';}
 sizeHost();window.addEventListener('resize',()=>{sizeHost();});
 new ResizeObserver(resize).observe(host);resize();
+// ---------- full screen ----------
+const fig=host.closest('figure'),be=document.getElementById('m-expand');
+function setFull(on){fig.classList.toggle('is-full',on);document.body.classList.toggle('no-scroll',on);be.setAttribute('aria-pressed',on);
+  be.setAttribute('aria-label',on?'Exit full screen':'Show 3D model full screen');requestAnimationFrame(resize);}
+be.addEventListener('click',()=>setFull(!fig.classList.contains('is-full')));
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&fig.classList.contains('is-full'))setFull(false);});
+
 renderer.setAnimationLoop(()=>{
   if(dims.visible)dims.children.forEach(g=>{const v=g.userData.dir.clone().applyQuaternion(model.quaternion);g.visible=Math.hypot(v.x,v.y)>0.45;});
   if(goal){if(reduce)model.quaternion.copy(goal);else model.quaternion.slerp(goal,0.14);if(model.quaternion.angleTo(goal)<0.002){model.quaternion.copy(goal);goal=null;}}
