@@ -42,7 +42,7 @@ h2{font-size:20px;font-weight:500;margin:0 0 4px}
 .stage.swing .door.hb{transform:perspective(1400px) rotateX(-88deg)}
 .door:nth-of-type(2n){transition-delay:.08s}
 @media (prefers-reduced-motion:reduce){.door{transition:none}}
-.model-view{position:relative;height:min(72vh,620px);border-radius:8px;background:#FBF8F5;overflow:hidden;cursor:grab}
+.model-view{position:relative;height:clamp(280px,calc(100vh - 350px),620px);height:clamp(280px,calc(100svh - 350px),620px);border-radius:8px;background:#FBF8F5;overflow:hidden;cursor:grab}
 .model-view canvas{display:block;width:100%;height:100%}
 .model-view:active{cursor:grabbing}
 .model-fallback{margin:0;padding:24px;color:#4f4a45}
@@ -61,7 +61,7 @@ footer{text-align:center;color:#6b655f;font-size:16px;padding:0 0 32px}
 <main>
 <section class="model-section">
 <figure class="frame model-frame" aria-label="3D model of ALLTIALLOVÄGG"><div id="model3d" class="model-view"><p class="model-fallback">Loading 3D model…</p></div>
-<p class="hint">Drag to spin it in any direction. Pinch or scroll to zoom.</p>
+<p class="hint">Drag to spin · pinch to zoom</p>
 <div class="btn-row"><button type="button" class="btn" id="m-doors" aria-pressed="false">Close doors</button>
 <button type="button" class="btn" id="m-items" aria-pressed="true">Hide items</button>
 <button type="button" class="btn" id="m-reset">Reset</button></div></figure></section>
