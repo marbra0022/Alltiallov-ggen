@@ -280,10 +280,17 @@ function buildDims(){
   dim(V(-16,0,D),V(-16,H1,D),V(5,0,0),'223 cm');dim(V(-16,H1,D),V(-16,360,D),V(5,0,0),'137 cm');}
 (document.fonts?document.fonts.ready:Promise.resolve()).then(buildDims);
 const bm=document.getElementById('m-measure');
-bm.addEventListener('click',()=>{const on=bm.getAttribute('aria-pressed')!=='true';bm.setAttribute('aria-pressed',on);dims.visible=on;
+bm.addEventListener('click',()=>{const on=bm.getAttribute('aria-pressed')!=='true';bm.setAttribute('aria-pressed',on);dims.visible=on;resize();
   });
 
-function resize(){const w=host.clientWidth,h=host.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();fitDist=480/(2*Math.tan(THREE.MathUtils.degToRad(16))*Math.min(1,camera.aspect));if(!zoomed){dist=fitDist;camera.position.z=dist;}}
+function resize(){const w=host.clientWidth,h=host.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();fitDist=(dims&&dims.visible?480:430)/(2*Math.tan(THREE.MathUtils.degToRad(16))*Math.min(1,camera.aspect));if(!zoomed){dist=fitDist;camera.position.z=dist;}}
+// size the 3D area so the model plus its buttons fill the visible screen (buttons stay in view)
+let lastW=0;
+function sizeHost(){const vh=(window.visualViewport?visualViewport.height:innerHeight);
+  if(innerWidth===lastW)return; lastW=innerWidth; // only on load / rotation, so the page doesn't jump while scrolling
+  const top=host.getBoundingClientRect().top+scrollY,fig=host.closest('figure'),below=fig.getBoundingClientRect().bottom-host.getBoundingClientRect().bottom;
+  host.style.height=Math.round(Math.min(680,Math.max(260,vh-top-below-12)))+'px';}
+sizeHost();window.addEventListener('resize',()=>{sizeHost();});
 new ResizeObserver(resize).observe(host);resize();
 renderer.setAnimationLoop(()=>{
   if(dims.visible)dims.children.forEach(g=>{const v=g.userData.dir.clone().applyQuaternion(model.quaternion);g.visible=Math.hypot(v.x,v.y)>0.45;});
