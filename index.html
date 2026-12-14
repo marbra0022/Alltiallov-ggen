@@ -23,18 +23,20 @@ h2{font-size:20px;font-weight:500;margin:0 0 4px}
 .view{position:relative;overflow:hidden}
 .stage{position:absolute;left:0;top:0;transform-origin:0 0}
 .stage[hidden]{display:none}
-.seg{display:flex;gap:8px;margin:20px 0 0}
+.seg{display:flex;gap:8px;margin:0}
+.view-controls{margin-top:12px}
 .seg .chip{flex:1 1 0;padding:0 6px;white-space:nowrap}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 0}
 .chips .chip{flex:0 0 auto;width:calc((100% - 16px) / 3);padding:0 6px;white-space:nowrap}
 .chip,.btn{min-height:44px;padding:0 18px;font:500 16px/1 'DM Sans',sans-serif;color:#141413;background:#fff;border:1.5px solid #141413;border-radius:999px;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .chip:hover,.btn:hover{background:#EFE9E3}
+.chip{background:#EFE6DA;border-color:#D9CBB8}
+.chip:hover{background:#E6D9C7}
+.chip[aria-pressed="true"]{border-color:#141413}
 .chip[aria-pressed="true"],.btn[aria-pressed="true"]{background:#141413;color:#fff}
 .chip:focus-visible,.btn:focus-visible{outline:3px solid #8A7B6E;outline-offset:2px}
-.btn-row{display:flex;gap:8px;margin-top:12px}
+.btn-row{display:flex;gap:8px;margin-top:8px}
 .btn-row .btn{flex:1 1 0;padding:0 6px;white-space:nowrap}
-.model-frame .btn-row{flex-direction:column}
-.model-frame .btn-row .btn{flex:none;width:100%}
 .hint{margin:10px 0 0;color:#4f4a45;font-size:16px}
 .model-section{margin-top:12px}
 .door{transition:transform .7s cubic-bezier(.3,.7,.3,1);backface-visibility:hidden}
@@ -48,8 +50,8 @@ h2{font-size:20px;font-weight:500;margin:0 0 4px}
 .model-view canvas{display:block;width:100%;height:100%}
 .model-view:active{cursor:grabbing}
 .model-fallback{margin:0;padding:24px;color:#4f4a45}
-.model-frame{position:relative}
-.expand-btn{position:absolute;top:26px;right:26px;width:44px;height:44px;display:grid;place-items:center;border-radius:999px;border:1.5px solid #141413;background:rgba(255,255,255,.92);color:#141413;cursor:pointer;z-index:2}
+.frame.model-frame{position:relative;background:none;border:0;border-radius:0;padding:0;box-shadow:none}
+.expand-btn{position:absolute;top:10px;right:10px;width:44px;height:44px;display:grid;place-items:center;border-radius:999px;border:1.5px solid #141413;background:rgba(255,255,255,.92);color:#141413;cursor:pointer;z-index:2}
 .expand-btn:hover{background:#fff}.expand-btn:focus-visible{outline:3px solid #8A7B6E;outline-offset:2px}
 .expand-btn .i-col{display:none}
 .model-frame.is-full{position:fixed;inset:0;z-index:1000;margin:0;border-radius:0;border:0;padding:12px 12px calc(12px + env(safe-area-inset-bottom));display:flex;flex-direction:column;background:#fff}
@@ -64,19 +66,20 @@ footer{text-align:center;color:#6b655f;font-size:16px;padding:0 0 32px}
 </head>
 <body>
 <header><h1>Alltiallohyllan</h1>
-<div class="seg" role="group" aria-label="Turn the 3D model">
-<button type="button" class="chip" data-view="bed" aria-pressed="false">Bed side</button>
-<button type="button" class="chip" data-view="living" aria-pressed="false">Living room</button>
-<button type="button" class="chip" data-view="top" aria-pressed="false">From above</button>
-</div>
-<div class="chips"><button type="button" class="chip" id="m-measure" aria-pressed="false" aria-label="Show dimensions">Dimensions</button></div></header>
+</header>
 <main>
 <section class="model-section">
 <figure class="frame model-frame" aria-label="3D model of ALLTIALLOVÄGG"><div id="model3d" class="model-view"><p class="model-fallback">Loading 3D model…</p></div><button type="button" class="expand-btn" id="m-expand" aria-label="Show 3D model full screen" aria-pressed="false"><svg class="i-exp" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><svg class="i-col" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg></button>
 
-<div class="btn-row"><button type="button" class="btn" id="m-doors" aria-pressed="false">Close doors</button>
-<button type="button" class="btn" id="m-items" aria-pressed="true">Hide items</button>
-<button type="button" class="btn" id="m-reset">Reset view</button></div></figure></section>
+<div class="view-controls"><div class="seg" role="group" aria-label="Turn the 3D model">
+<button type="button" class="chip" data-view="bed" aria-pressed="false">Bed side</button>
+<button type="button" class="chip" data-view="living" aria-pressed="false">Living room</button>
+<button type="button" class="chip" data-view="top" aria-pressed="false">From above</button>
+</div>
+<div class="chips"><button type="button" class="chip" id="m-measure" aria-pressed="false" aria-label="Show dimensions">Dimensions</button><button type="button" class="chip" data-view="left" aria-pressed="false">Left side</button><button type="button" class="chip" data-view="right" aria-pressed="false">Right side</button></div></div>
+<div class="btn-row"><button type="button" class="btn" id="m-doors" aria-pressed="true" aria-label="Doors open">Doors</button>
+<button type="button" class="btn" id="m-items" aria-pressed="true" aria-label="Items shown">Items</button>
+<button type="button" class="btn" id="m-reset" aria-label="Reset view">Reset</button></div></figure></section>
 <script type="module">
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
 const host=document.getElementById('model3d');
@@ -259,14 +262,14 @@ el.addEventListener('wheel',e=>{e.preventDefault();dist=Math.min(3000,Math.max(3
 
 // ---------- buttons ----------
 const bd=document.getElementById('m-doors'),bi=document.getElementById('m-items');
-bd.addEventListener('click',()=>{const closing=bd.getAttribute('aria-pressed')!=='true';bd.setAttribute('aria-pressed',closing);
-  bd.textContent=closing?'Open doors':'Close doors';target=closing?0:1;});
+bd.addEventListener('click',()=>{const open=bd.getAttribute('aria-pressed')!=='true';bd.setAttribute('aria-pressed',open);
+  bd.setAttribute('aria-label',open?'Doors open':'Doors closed');target=open?1:0;});
 bi.addEventListener('click',()=>{const hide=bi.getAttribute('aria-pressed')==='true';bi.setAttribute('aria-pressed',!hide);
-  items.visible=!hide;binGroup.visible=!hide;bi.textContent=hide?'Show items':'Hide items';});
+  items.visible=!hide;binGroup.visible=!hide;bi.setAttribute('aria-label',hide?'Items hidden':'Items shown');});
 document.getElementById('m-reset').addEventListener('click',()=>{goal=home.clone();dist=fitDist;zoomed=false;setChip(null);});
 // ---------- view presets ----------
 const qe=(x,y)=>new THREE.Quaternion().setFromEuler(new THREE.Euler(x,y,0,'XYZ'));
-const views={bed:qe(0.12,0),living:qe(0.12,Math.PI),top:qe(Math.PI/2,0)};
+const views={bed:qe(0.12,0),living:qe(0.12,Math.PI),top:qe(Math.PI/2,0),left:qe(0.12,Math.PI/2),right:qe(0.12,-Math.PI/2)}; // left/right = the ends as seen from the bed side
 let goal=null;const chips=[...document.querySelectorAll('.chip[data-view]')];
 function setChip(v){chips.forEach(c=>c.setAttribute('aria-pressed',c.dataset.view===v));}
 chips.forEach(c=>c.addEventListener('click',()=>{goal=views[c.dataset.view].clone();setChip(c.dataset.view);
